@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
@@ -12,11 +13,27 @@ export async function POST(req: Request) {
 
     const user = await prisma.user.findUnique({ where: { email } });
 
-    if (!user || user.password !== password) {
+    if (!user) {
       return Response.json({ message: "Email atau password salah" }, { status: 401 });
     }
 
-    return Response.json({ message: `Selamat datang, ${user.username}!` }, { status: 200 });
+    // ✅ COMPARE PASSWORD DENGAN BCRYPT
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+      return Response.json({ message: "Email atau password salah" }, { status: 401 });
+    }
+
+    return Response.json({ 
+      success: true,
+      message: `Selamat datang, ${user.username}!`,
+      user: {
+        id: user.id,
+        email: user.email,
+        username: user.username
+      }
+    }, { status: 200 });
+
   } catch (error) {
     console.error(error);
     return Response.json({ message: "Terjadi kesalahan di server" }, { status: 500 });

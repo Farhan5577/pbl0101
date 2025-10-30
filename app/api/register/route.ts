@@ -1,39 +1,46 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 export async function POST(req: Request) {
   try {
-    const { username, email, password } = await req.json();
+    const { email, password, username } = await req.json();
 
-    // validasi sederhana
-    if (!username || !email || !password) {
-      return Response.json({ message: "Data tidak lengkap" }, { status: 400 });
+    if (!email || !password || !username) {
+      return Response.json({ message: "Semua field wajib diisi" }, { status: 400 });
     }
 
-    // cek kalau email sudah terdaftar
+    // Cek apakah email sudah terdaftar
     const existingUser = await prisma.user.findUnique({ where: { email } });
+    
     if (existingUser) {
-      return Response.json(
-        { message: "Email sudah terdaftar" },
-        { status: 400 }
-      );
+      return Response.json({ message: "Email sudah terdaftar" }, { status: 400 });
     }
 
-    // simpan user baru
-    const newUser = await prisma.user.create({
-      data: { username, email, password },
+    // ✅ HASH PASSWORD SEBELUM DISIMPAN
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await prisma.user.create({
+      data: {
+        email,
+        password: hashedPassword, // Simpan password yang sudah di-hash
+        username,
+      },
     });
 
-    return Response.json(
-      { message: `User ${newUser.username} berhasil didaftarkan!` },
-      { status: 201 }
-    );
+    return Response.json({ 
+      success: true,
+      message: "Registrasi berhasil!",
+      user: {
+        id: user.id,
+        email: user.email,
+        username: user.username
+      }
+    }, { status: 201 });
+
   } catch (error) {
     console.error(error);
-    return Response.json(
-      { message: "Terjadi kesalahan di server" },
-      { status: 500 }
-    );
+    return Response.json({ message: "Terjadi kesalahan di server" }, { status: 500 });
   }
 }
