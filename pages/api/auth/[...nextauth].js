@@ -20,7 +20,7 @@ export const authOptions = {
 
         if (
           user &&
-          (await bcryptjs.compare(credentials.password, user.password))
+          (await bcrypt.compare(credentials.password, user.password))
         ) {
           return user;
         } else {
