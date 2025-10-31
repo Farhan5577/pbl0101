@@ -25,6 +25,16 @@ export default function RegisterPage() {
 
     const data = await res.json();
     setMessage(data.message);
+
+    if (res.ok) {
+      setMessage("Regis anda berhasil");
+
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1500);
+    } else {
+      console.warn("Regis anda gagal", data.message);
+    }
   };
 
   return (

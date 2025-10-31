@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { json } from "stream/consumers";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -27,15 +28,16 @@ export default function LoginPage() {
 
     const data = await res.json();
 
-    if (res.ok) {
-      // ✅ kalau login berhasil, tampilkan pesan singkat dan pindah halaman
+    if (res.ok && data.user) {
+      localStorage.setItem("user", JSON.stringify(data.user));
       setMessage(`Selamat datang, ${data.message}`);
       setTimeout(() => {
-        router.push("/profile"); // pindah ke halaman profile
-      }, 1000); // tunggu 1 detik biar user lihat pesan
-    } else {
-      // ❌ kalau gagal, tampilkan pesan error
-      setMessage(data.message);
+        if (data.user.role === "admin") {
+          router.push("/admin");
+        } else {
+          router.push("/profile");
+        }
+      }, 1000);
     }
   };
 
