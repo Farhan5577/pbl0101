@@ -7,7 +7,6 @@ export async function POST(req: Request) {
   try {
     const { email, password } = await req.json();
 
-    // Validasi input
     if (!email || !password) {
       return Response.json(
         { message: "Email dan password wajib diisi" },
@@ -15,23 +14,23 @@ export async function POST(req: Request) {
       );
     }
 
-
     const user = await prisma.user.findUnique({ where: { email } });
+
     if (!user) {
       return Response.json(
-        { message: "Email tidak ditemukan" },
-        { status: 404 }
-      );
-    }
-
-    const isPasswordValid = await bcrypt.compare(password, user.password);
-    if (!isPasswordValid) {
-      return Response.json(
-        { message: "Password salah" },
+        { message: "Email atau password salah" },
         { status: 401 }
       );
     }
 
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+      return Response.json(
+        { message: "Email atau password salah" },
+        { status: 401 }
+      );
+    }
 
     return Response.json(
       {
@@ -46,8 +45,9 @@ export async function POST(req: Request) {
       },
       { status: 200 }
     );
+
   } catch (error) {
-    console.error("❌ Error saat login:", error);
+    console.error(error);
     return Response.json(
       { message: "Terjadi kesalahan di server" },
       { status: 500 }

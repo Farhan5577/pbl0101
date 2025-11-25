@@ -18,24 +18,29 @@ export async function POST(req: Request) {
       },
     });
 
-    return Response.json({ message: "Postingan berhasil dibuat!", post: newPost });
+    return Response.json({
+      message: "Postingan berhasil dibuat!",
+      post: newPost,
+    });
   } catch (error) {
     console.error(error);
-    return Response.json({ message: "Gagal membuat postingan" }, { status: 500 });
+    return Response.json(
+      { message: "Gagal membuat postingan" },
+      { status: 500 }
+    );
   }
 }
 
 export async function GET() {
-  try{
-  const posts = await prisma.post.findMany({
-    include: { author: true },
-    orderBy: { createdAt: "desc" },
-  });
+  try {
+    const posts = await prisma.post.findMany({
+      include: { author: true },
+      orderBy: { createdAt: "desc" },
+    });
 
-  return Response.json(posts);
-} catch (error){
-  console.error("Error saat GET /api/posts:", error);
-  return Response.json({message: "Gagal mengambil data"},{status: 500});
+    return Response.json(posts);
+  } catch (error) {
+    console.error("Error saat GET /api/posts:", error);
+    return Response.json({ message: "Gagal mengambil data" }, { status: 500 });
+  }
 }
-}
-

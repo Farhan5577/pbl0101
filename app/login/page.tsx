@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { json } from "stream/consumers";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -28,17 +27,21 @@ export default function LoginPage() {
 
     const data = await res.json();
 
-    if (res.ok && data.user) {
-      localStorage.setItem("user", JSON.stringify(data.user));
-      setMessage(`Selamat datang, ${data.message}`);
-      setTimeout(() => {
-        if (data.user.role === "admin") {
-          router.push("/admin");
-        } else {
-          router.push("/profile");
-        }
-      }, 1000);
+    if (!res.ok) {
+      setMessage(data.message);
+      return;
     }
+
+    localStorage.setItem("user", JSON.stringify(data.user));
+    setMessage(`Selamat datang, ${data.user.username}!`);
+
+    setTimeout(() => {
+      if (data.user.role === "admin") {
+        router.push("/admin");
+      } else {
+        router.push("/profile");
+      }
+    }, 1000);
   };
 
   return (
