@@ -7,9 +7,15 @@ export default function Home() {
         <h1 className="text-4xl font-bold mb-4">
           Selamat Datang!
         </h1>
-        <p className="text-gray-300 mb-8 max-w-md mx-auto" >
-          Dont have an account? <Link href="/register" className="text-blue-500 hover:underline">Create a new account now.</Link>
-        </p>
+
+        <div className="text-gray-300 mb-6 max-w-md mx-auto">
+          <ul className="space-y-1">
+            <li>Muhammad Farhan</li>
+            <li>Akhmad Jazuli Al Faris</li>
+            <li>Annasdyto Virlib Aprillio</li>
+            <li>Bintang Harum Rahmatulloh</li>
+          </ul>
+        </div>
 
         <div className="flex gap-4 justify-center">
           <Link
@@ -17,6 +23,13 @@ export default function Home() {
             className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition"
           >
             Login
+          </Link>
+
+          <Link
+            href="/register"
+            className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition"
+          >
+            Register
           </Link>
         </div>
       </div>
