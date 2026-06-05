@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📝 SocialBoard — Mini Social Platform
 
-## Getting Started
+A full-stack web application with role-based authentication and real-time post feed, built with **Next.js**, **TypeScript**, **Prisma**, and **Tailwind CSS**.
 
-First, run the development server:
+## ✨ Features
+
+### 👤 User
+- Register & Login with secure authentication
+- Create text posts visible to all users
+- Real-time timestamp on every post
+
+### 🛡️ Admin
+- Login to dedicated admin dashboard
+- View all user posts
+- Manage user accounts (view & delete)
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 14, TypeScript, Tailwind CSS |
+| Backend | Next.js API Routes |
+| Database ORM | Prisma |
+| Auth | NextAuth.js |
+| Database | PostgreSQL |
+
+## 📸 Screenshots
+
+> *(Add screenshots here — login page, user feed, admin dashboard)*
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+
+- PostgreSQL database
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/Farhan5577/pbl0101.git
+cd pbl0101
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Fill in your DATABASE_URL and NEXTAUTH_SECRET in .env
+
+# Run database migrations
+npx prisma migrate dev
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+DATABASE_URL="postgresql://..."
+NEXTAUTH_SECRET="your-secret-here"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+pbl0101/
+├── app/              # Next.js App Router pages & layouts
+├── pages/api/auth/   # NextAuth.js authentication handlers
+├── prisma/           # Database schema & migrations
+├── src/              # Components & utilities
+└── public/           # Static assets
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔑 Demo Accounts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | *(set in seed)* |
+| User | user@example.com | *(set in seed)* |
 
-## Deploy on Vercel
+> You can seed the database by running `npx prisma db seed`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📚 What I Learned
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Implementing role-based access control (RBAC) with NextAuth.js
+- Building real-time UI updates with Next.js
+- Database modeling and relations with Prisma ORM
+- Full-stack TypeScript development
+
+## 📄 License
+
+MIT
